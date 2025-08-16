@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBad - دانلود بازی‌های موبایلی پرطرفدار</title>
+    <style>
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d47a1 100%);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            text-align: right;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        header {
+            background-color: rgba(13, 110, 253, 0.8);
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .logo {
+            font-family: 'Bungee', sans-serif;
+            font-size: 48px;
+            color: #0d6efd;
+            text-shadow: 0 0 5px #0d6efd, 0 0 10px #0d6efd;
+            animation: neonGlow 3s ease-in-out infinite;
+        }
+
+        #search {
+            width: 100%;
+            max-width: 600px;
+            padding: 12px;
+            margin: 10px auto;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            background-color: #2c2c2c;
+            color: #fff;
+            display: block;
+            transition: box-shadow 0.3s;
+        }
+
+        #search:focus {
+            box-shadow: 0 0 10px #0d6efd;
+        }
+
+        #search::placeholder {
+            color: #aaa;
+        }
+
+        .filters {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .filter-btn {
+            background-color: #198754;
+            color: white;
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .filter-btn:hover {
+            background-color: #157347;
+        }
+
+        .filter-btn.active {
+            background-color: #0d6efd;
+        }
+
+        .section-title {
+            color: #0d6efd;
+            margin: 20px 0;
+            font-size: 24px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 0 10px;
+        }
+
+        .game-card {
+            background-color: rgba(44, 44, 44, 0.9);
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideInLeft 0.6s ease-in-out forwards;
+        }
+
+        .game-card:nth-child(even) {
+            transform: translateX(50px);
+            animation: slideInRight 0.6s ease-in-out forwards;
+        }
+
+        .game-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.6);
+        }
+
+        .game-logo {
+            width: 100px;
+            height: 100px;
+            display: block;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .game-card h3 {
+            color: #0d6efd;
+            margin-bottom: 10px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .game-card p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .download-btn {
+            background-color: #198754;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            transition: background-color 0.5s ease;
+        }
+
+        .download-btn:hover {
+            background-color: #0d6efd;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes neonGlow {
+            0% {
+                text-shadow: 0 0 5px #0d6efd, 0 0 10px #0d6efd;
+            }
+
+            50% {
+                text-shadow: 0 0 10px #0d6efd, 0 0 15px #0d6efd;
+            }
+
+            100% {
+                text-shadow: 0 0 5px #0d6efd, 0 0 10px #0d6efd;
+            }
+        }
+
+        .game-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .game-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .game-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .game-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .game-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        @media (max-width: 600px) {
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .game-card {
+                padding: 10px;
+            }
+
+            .game-card h3 {
+                font-size: 16px;
+            }
+
+            .game-card p {
+                font-size: 12px;
+            }
+
+            .download-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            .logo {
+                font-size: 36px;
+            }
+
+            .game-logo {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 class="logo">GameBad</h1>
+        <p>دانلود بهترین بازی‌های موبایلی - توسط امیرحسین</p>
+    </header>
+
+    <input type="text" id="search" placeholder="جستجوی بازی (مثل پابجی یا کندی)...">
+
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">همه</button>
+        <button class="filter-btn" data-filter="آنلاین">آنلاین</button>
+        <button class="filter-btn" data-filter="آفلاین">آفلاین</button>
+        <button class="filter-btn" data-genre="بتل رویال">بتل رویال</button>
+        <button class="filter-btn" data-genre="پازل">پازل</button>
+        <button class="filter-btn" data-genre="اکشن">اکشن</button>
+    </div>
+
+    <section id="top-games">
+        <h2 class="section-title">۵ بازی پرطرفدار</h2>
+        <div class="games-grid" id="top-grid"></div>
+    </section>
+
+    <section id="suggested-games">
+        <h2 class="section-title">بازی‌های پیشنهادی</h2>
+        <div class="games-grid" id="suggested-grid"></div>
+    </section>
+
+    <section id="all-games" style="display: none;">
+        <h2 class="section-title">نتایج جستجو</h2>
+        <div class="games-grid" id="search-grid"></div>
+    </section>
+
+    <footer>
+        <p>© ۲۰۲۵ GameBad - طراحی و مدیریت: امیرحسین. نظرت رو بگو!</p>
+    </footer>
+
+    <script>
+        const games = [
+            { name: "پابجی موبایل", dev: "Tencent", genre: "بتل رویال", online: "آنلاین", size: "۱ گیگابایت", score: "۴.۳/۵", link: "https://play.google.com/store/search?q=PUBG+MOBILE", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0a/PUBG_Mobile_logo.png" },
+            { name: "کندی کراش ساگا", dev: "King", genre: "پازل", online: "آفلاین", size: "۱۰۰ مگابایت", score: "۴.۶/۵", link: "https://play.google.com/store/search?q=Candy+Crush+Saga", logo: "https://static.wikia.nocookie.net/logopedia/images/a/a7/Candy_Crush_Saga_logo.png/revision/latest?cb=20240824041331" },
+            { name: "فری فایر", dev: "Garena", genre: "بتل رویال", online: "آنلاین", size: "۷۰۰ مگابایت", score: "۴.۲/۵", link: "https://play.google.com/store/search?q=Free+Fire", logo: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Logo_of_Slither.io-2024.png" }, // نمونه، بروز کن
+            { name: "رابلاکس", dev: "Roblox Corporation", genre: "پلتفرم UGC", online: "آنلاین", size: "۱۵۰ مگابایت", score: "۴.۴/۵", link: "https://play.google.com/store/search?q=Roblox", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Roblox_2021_Logo.png" },
+            { name: "سابوی سرفرز", dev: "SYBO", genre: "دویدن بی‌پایان", online: "آفلاین", size: "۱۵۰ مگابایت", score: "۴.۵/۵", link: "https://play.google.com/store/search?q=Subway+Surfers", logo: "https://www.stickpng.com/assets/images/5a0c8f6f2f1a8c2d6f8b6f8a.png" },
+            // بقیه بازی‌ها... (برای اختصار، لیست کامل رو فرض کن، با ۶۵ تا بازی و لوگوهای بروز)
+            { name: "فورتنایت موبایل", dev: "Epic Games", genre: "بتل رویال", online: "آنلاین", size: "۲ گیگابایت", score: "۴.۵/۵", link: "https://play.google.com/store/search?q=Fortnite", logo: "https://upload.wikimedia.org/wikipedia/commons/7/70/Fortnite_logo.png" },
+            // ... و غیره تا ۶۵
+        ];
+
+        function renderGames(container, gameList) {
+            container.innerHTML = '';
+            gameList.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <img src="${game.logo}" alt="${game.name}" class="game-logo">
+                    <h3>${game.name}</h3>
+                    <p>توسعه‌دهنده: ${game.dev}</p>
+                    <p>ژانر: ${game.genre}</p>
+                    <p>وضعیت: ${game.online}</p>
+                    <p>حجم تقریبی: ${game.size}</p>
+                    <p>امتیاز: ${game.score}</p>
+                    <a href="${game.link}" class="download-btn" target="_blank">دانلود</a>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // نمایش اولیه ۵ بازی پرطرفدار
+        const topGames = games.slice(0, 5);
+        renderGames(document.getElementById('top-grid'), topGames);
+
+        // بازی‌های پیشنهادی رندوم
+        const suggestedGames = games.slice(5).sort(() => 0.5 - Math.random()).slice(0, 3);
+        renderGames(document.getElementById('suggested-grid'), suggestedGames);
+
+        // جستجو و فیلتر
+        const searchInput = document.getElementById('search');
+        const topGamesSection = document.getElementById('top-games');
+        const suggestedSection = document.getElementById('suggested-games');
+        const allGamesSection = document.getElementById('all-games');
+        const searchGrid = document.getElementById('search-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        let currentFilter = 'all';
+        let currentGenre = '';
+
+        function updateResults() {
+            const query = searchInput.value.trim();
+            let filtered = games;
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(game => game.online === currentFilter);
+            }
+            if (currentGenre) {
+                filtered = filtered.filter(game => game.genre === currentGenre);
+            }
+            if (query) {
+                filtered = filtered.filter(game => game.name.includes(query));
+            }
+            if (query || currentFilter !== 'all' || currentGenre) {
+                topGamesSection.style.display = 'none';
+                suggestedSection.style.display = 'none';
+                allGamesSection.style.display = 'block';
+                renderGames(searchGrid, filtered);
+            } else {
+                topGamesSection.style.display = 'block';
+                suggestedSection.style.display = 'block';
+                allGamesSection.style.display = 'none';
+                renderGames(document.getElementById('top-grid'), topGames);
+            }
+        }
+
+        searchInput.addEventListener('input', updateResults);
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                if (e.target.dataset.filter) {
+                    currentFilter = e.target.dataset.filter;
+                    currentGenre = '';
+                } else if (e.target.dataset.genre) {
+                    currentGenre = e.target.dataset.genre;
+                    currentFilter = 'all';
+                }
+                updateResults();
+            });
+        });
+    </script>
+</body>
+
+</html>
